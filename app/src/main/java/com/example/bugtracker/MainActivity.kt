@@ -182,6 +182,7 @@ fun BugTrackerScreen(viewModel: IssueViewModel) {
                 style = MaterialTheme.typography.titleLarge
             )
 
+
             LazyColumn {
                 items(issues) { issue ->
                     Card(
@@ -196,6 +197,14 @@ fun BugTrackerScreen(viewModel: IssueViewModel) {
                             Text(issue.description)
                             Text("Priority: ${issue.priority}")
                             Text("Status: ${issue.status}")
+
+                            Button(
+                                onClick = {
+                                    viewModel.deleteIssue(issue)
+                                }
+                            ) {
+                                Text("Delete Issue")
+                            }
                         }
                     }
                 }
