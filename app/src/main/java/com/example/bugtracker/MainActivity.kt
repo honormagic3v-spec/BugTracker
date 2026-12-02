@@ -102,6 +102,7 @@ fun BugTrackerScreen(viewModel: IssueViewModel) {
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
+                singleLine = true,
                 label = { Text("Issue Title") },
                 modifier = Modifier.fillMaxWidth()
             )
